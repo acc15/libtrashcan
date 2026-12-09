@@ -23,7 +23,7 @@ jobs:
           - os: macos-latest
             example: ON
           - os: windows-latest
-            example: OFF
+            example: ON
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
