@@ -24,8 +24,8 @@
 /**
  * @file trashcan.c
  * @author Robert Guetzkow
- * @version 1.0.0-alpha
- * @date 2022-04-13
+ * @version 1.0.1
+ * @date 2026-12-09
  * @brief libtrashcan - A library for putting a file or directory in the trashcan.
  *
  * This library implements trashcan functionality for Windows, macOS, Linux and *BSD.
@@ -34,14 +34,13 @@
  *
  * @see https://specifications.freedesktop.org/trash-spec/trashspec-1.0.html
  *
- * @warning This is an alpha version and not considered stable. Severe bugs will likely
- * exist and it is not recommended to be used in production.
+ * @note This is a maintained fork of the original libtrashcan project.
  */
 
 #include "trashcan.h"
 
 #ifdef WIN32
-#include <Windows.h>
+#include <windows.h>
 #include <objbase.h>
 #include <shellapi.h>
 #include <shobjidl.h>
@@ -387,7 +386,7 @@ error_m1:
 	free(*data_home);
 	*trash_files_dir = NULL;
 	*trash_info_dir = NULL;
-	*trash_files_dir = NULL;
+	*trash_dir = NULL;
 	*data_home = NULL;
 	return status;
 }

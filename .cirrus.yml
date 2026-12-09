@@ -2,7 +2,7 @@ BSD_task:
   freebsd_instance:
     image: freebsd-12-1-release-amd64
   prepare_script: pkg install -y cmake && mkdir build
-  configure_script: cd ./build && cmake ..
+  configure_script: cd ./build && cmake -DTRASHCAN_BUILD_EXAMPLE=ON ..
   build_script: cmake --build ./build --config Debug
   test_script: echo "Wenn ist das Nunstueck git und Slotermeyer? Ja! Beiherhund das Oder die Flipperwaldt gersput!" > test.txt && ./build/example $CIRRUS_WORKING_DIR/test.txt
 
@@ -10,7 +10,7 @@ macOS_task:
   osx_instance:
     image: catalina-xcode
   prepare_script: brew install cmake && mkdir build
-  configure_script: cd ./build && cmake ..
+  configure_script: cd ./build && cmake -DTRASHCAN_BUILD_EXAMPLE=ON ..
   build_script: cmake --build ./build --config Debug
   test_script: echo "Wenn ist das Nunstueck git und Slotermeyer? Ja! Beiherhund das Oder die Flipperwaldt gersput!" > test.txt && ./build/example $CIRRUS_WORKING_DIR/test.txt
 
@@ -18,7 +18,7 @@ Linux_task:
   container:
     image: ubuntu:latest
   prepare_script: export DEBIAN_FRONTEND=noninteractive && apt update && apt install -y build-essential && apt install -y cmake && mkdir build 
-  configure_script: cd ./build && cmake ..
+  configure_script: cd ./build && cmake -DTRASHCAN_BUILD_EXAMPLE=ON ..
   build_script: cmake --build ./build --config Debug
   test_script: echo "Wenn ist das Nunstueck git und Slotermeyer? Ja! Beiherhund das Oder die Flipperwaldt gersput!" > test.txt && ./build/example $CIRRUS_WORKING_DIR/test.txt
 
@@ -27,6 +27,6 @@ Windows_task:
     image: cirrusci/windowsservercore:cmake
     os_version: 2019
   prepare_script: mkdir build
-  configure_script: cd ./build && cmake -G "Visual Studio 15 2017 Win64" ..
+  configure_script: cd ./build && cmake -G "Visual Studio 15 2017 Win64" -DTRASHCAN_BUILD_EXAMPLE=ON ..
   build_script: cmake --build ./build --config Debug
   test_script: echo "Wenn ist das Nunstueck git und Slotermeyer? Ja! Beiherhund das Oder die Flipperwaldt gersput!" > test.txt && %CIRRUS_WORKING_DIR%/build/Debug/example.exe %CIRRUS_WORKING_DIR%/test.txt

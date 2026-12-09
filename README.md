@@ -1,7 +1,7 @@
 # libtrashcan
 libtrashcan is a cross-platform C library for moving files and directories to the trashcan. 
 
-> Note: The library is no longer being actively developed.
+> Note: This is a maintained fork of the original libtrashcan project.
 
 ## Supported Operating Systems
 - Linux
@@ -19,14 +19,14 @@ For Linux and *BSD the library partially implements the [FreeDesktop.org trash s
 The function `int trashcan_soft_delete(const char *path)` is provided on all platforms. It takes a path to a file or directory, tries to move it to the trashcan and returns a status code. Additional platform dependent functions with different signatures are provided, e.g. to control COM initialization on Windows. The complete API is documented in the [trashcan.h](src/trashcan.h) file. An example application that uses libtrashcan is provided with [example.c](example.c).
 
 ## Compilation
-In order to use libtrashcan you need to include `trashcan.h` in your source code, build and link the library. An example project is provided that demonstrates this with CMake. Note that on macOS it is required to link the Core Foundation and Cocoa framework.
+In order to use libtrashcan you need to include `trashcan.h` in your source code, build and link the library. An example project is provided that demonstrates this with CMake. The `trashcan` CMake target propagates the required Cocoa and CoreFoundation frameworks on macOS.
 
-The example project is a CLI application that takes a path to a file or directory as an argument and tries to move it to the trash. It can be build by executing the following commands on your terminal/shell/command line if you have CMake and a compiler is installed:
+By default only the `trashcan` library is built. Pass `-DTRASHCAN_BUILD_EXAMPLE=ON` to also build the example CLI application, which takes a path to a file or directory and tries to move it to the trash:
 
 ```
 mkdir build
 cd ./build
-cmake ..
+cmake -DTRASHCAN_BUILD_EXAMPLE=ON ..
 cmake --build . --config Release
 ```
 
@@ -34,6 +34,12 @@ cmake --build . --config Release
 The project is distributed under the [MIT license](./LICENSE).
 
 ## Change log
+
+### v1.0.1 - 2026-12-09
+- Fix double free in `get_home_trash_dir()` error path
+- Fix `<Windows.h>` include for MinGW cross-compilation
+- Fix header version and documentation
+- Modernize CMake build and make the example optional
 
 ### v1.0.0-alpha - 2022-04-13
 - Change of API: All function are prefixed with `trashcan` to avoid name collisions

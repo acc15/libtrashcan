@@ -24,15 +24,15 @@
 /**
  * @file trashcan.h
  * @author Robert Guetzkow
- * @version 1.0.0-alpha
- * @date 2022-04-13
+ * @version 1.0.1
+ * @date 2026-12-09
  * @brief Header file defining libtrashcan's API
  *
  * This header defines the function signatures for the supported operating systems.
  * Platform dependent functions are defined within preprocessor directives.
- * 
- * @warning This is an alpha version and not considered stable. Severe bugs will likely
- * exist and it is not recommended to be used in production.
+ *
+ * @note This is a maintained fork of the original libtrashcan project.
+ * The API is compatible with the 1.0.0-alpha release.
  */
 
 #ifndef TRASHCAN_H
@@ -96,7 +96,7 @@ int trashcan_soft_delete_com(const char *path, unsigned int code_page, bool init
  *
  * On Windows the `IFileOperation` interfaces is used. 
  * @note The COM library is initialized and uninitialized during this function call. If your
- * application already loads the COM library you should use `soft_delete_com()` with 
+ * application already loads the COM library you should use `trashcan_soft_delete_com()` with
  * `init_com` set to `false`.
  *
  * On macOS the implementations is based on the `NSFileManager`.

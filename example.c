@@ -29,7 +29,7 @@
   * or a directory which is then moved to the trash.
   */
 
-#include "src/trashcan.h"
+#include <trashcan.h>
 #include <stdio.h>
 
 #ifdef WIN32
