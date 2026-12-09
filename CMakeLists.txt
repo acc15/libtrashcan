@@ -23,9 +23,7 @@ endif()
 if(TRASHCAN_BUILD_EXAMPLE)
 	add_executable(example example.c)
 	target_link_libraries(example PRIVATE trashcan)
-	if(MINGW)
-		target_link_options(example PRIVATE -municode)
-	elseif(MSVC)
-		target_link_options(example PRIVATE "/ENTRY:wmainCRTStartup")
-	endif()
+	# Keep the executable at the build root for single- and multi-config generators.
+	set_target_properties(example PROPERTIES
+		RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<0:>")
 endif()

@@ -32,24 +32,18 @@
 #include <trashcan.h>
 #include <stdio.h>
 
-#ifdef WIN32
-#include <wchar.h>
-int wmain(int argc, wchar_t **argv)
-{
-	int ret = trashcan_soft_delete_core(argv[1], true);
-
-#else
 int main(int argc, char **argv)
 {
+	if (argc < 2)
+	{
+		fprintf(stderr, "Usage: %s <path>\n", argv[0]);
+		return 1;
+	}
+
 	int ret = trashcan_soft_delete(argv[1]);
 
-#endif
-
-	if (ret != 0) 
-	{ 
-		const char *msg = trashcan_status_msg(ret);
-		printf("%s\n", msg);
-	}
+	if (ret != 0)
+		fprintf(stderr, "%s\n", trashcan_status_msg(ret));
 
 	return ret;
 }
