@@ -1,0 +1,35 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            example: ON
+          - os: macos-latest
+            example: ON
+          - os: windows-latest
+            example: OFF
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v7
+    - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DTRASHCAN_BUILD_EXAMPLE=${{ matrix.example }}
+    - run: cmake --build build --config Release --parallel 2
+    - if: runner.os != 'Windows'
+      run: |
+        echo hello > test.txt
+        ./build/example test.txt
